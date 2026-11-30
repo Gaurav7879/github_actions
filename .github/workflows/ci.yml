@@ -1,15 +1,10 @@
-name: Hellow
+name: Hello World
 
-on:
-  push:
-  workflows_dispatch:
-
-
+on: [push]
 
 jobs:
-  greet:
-    runs_on: ubuntu-latest
+  say-hello:
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: echo "Hello from $GITHUB_REPOSITORY on branch $GITHUB_REF_NAME"
-      - run: ls -la
+      - name: Print greeting
+        run: echo "Hello, World!"
