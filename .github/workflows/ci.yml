@@ -1,12 +1,21 @@
-name: Hello World
+name : CI
 
 on:
   push:
     branches: [master]
-   
+
 jobs:
-  say-hello:
+  test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
     steps:
-      - name: Print greeting
-        run: echo "Hello, Worlddd!"
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
